@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Secure Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <div class="form-box dashboard">
+            <h1>Welcome, {{ username }}!</h1>
+
+            <p class="subtitle">
+                You have successfully logged in.
+            </p>
+
+            <div class="security-info">
+                <h3>Account Security</h3>
+                <p>✓ Password Hashing Enabled</p>
+                <p>✓ Secure Database Connection</p>
+                <p>✓ Session Management Active</p>
+                <p>✓ SQL Injection Protection</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="logout-btn">Logout</button>
+</form>
+        </div>
+    </div>
+
+</body>
+</html>
